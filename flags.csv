@@ -1,0 +1,20 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,pressure offset step,correct,Subtract 6.7 hPa: sudden step against neighbours that persists (estimate from medians before and after; sensor still needs calibration).
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,impossible spike,exclude,"Reads -40 C, more than 15 C from the surrounding hour."
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,impossible spike,exclude,"Reads 85 C, more than 15 C from the surrounding hour."
+S03,rain_mm,2025-03-14 13:00,2025-03-14 13:50,"heavy rain, real",keep,Up to 1 mm per 10 min; 7 other stations record at least 1 mm within about 3 h.
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,sensor stuck,exclude,481 consecutive readings are exactly 6.5.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,impossible spike,exclude,"Reads -40 C, more than 15 C from the surrounding hour."
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,impossible spike,exclude,"Reads 85 C, more than 15 C from the surrounding hour."
+S04,temp_c,2025-03-19 00:00,2025-04-11 23:50,warm bias in sunshine,exclude,"Sunny readings rose 1.8 C against neighbours (nights changed -0.3 C); exclude readings with ghi_wm2 above 400 (968 rows), night values look usable; cause not proven; start date is only good to within several days."
+S04,rain_mm,2025-03-29 03:10,2025-04-02 16:30,blocked rain gauge,exclude,"Reads nothing while neighbours' median totals 23.6 mm, then releases 33.4 mm from 04-02 16:10 with no matching rain nearby; exact start of the blockage is uncertain."
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,listed position wrong,correct,"GPS median is 20.5 km from stations.csv; set lat=39.7540, lon=-104.8957 (confirm the station was not moved)."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,humidity stuck above 100,exclude,"Stays near or above 100% and peaks at 105%; first passes 102% at 2025-03-09 00:40, so the earlier part is less certain."
+S05,rain_mm,2025-03-31 01:20,2025-03-31 01:50,"heavy rain, real",keep,Up to 1 mm per 10 min; 3 other stations record at least 1 mm within about 3 h.
+S06,rain_mm,2025-03-04 00:10,2025-03-04 00:50,"heavy rain, real",keep,Up to 1 mm per 10 min; 7 other stations record at least 1 mm within about 3 h.
+S06,all,2025-03-24 16:10,2025-04-11 23:50,logger clock wrong,correct,Add +6.00 h to rows stamped 2025-03-24 10:10 to 2025-04-11 17:50 (file rows 3411-6049); GPS time shows this offset; start_utc/end_utc here are corrected times.
+S07,rain_mm,2025-03-14 12:00,2025-03-14 12:50,"heavy rain, real",keep,Up to 1.2 mm per 10 min; 7 other stations record at least 1 mm within about 3 h.
+S07,wind_kmh,2025-03-26 14:00,2025-04-11 23:50,wind speed level change,exclude,"Ratio to neighbours changed by a factor of 0.27 and stayed there; no side-by-side calibration exists, so no correction is applied (start is approximate)."
+S07,rain_mm,2025-03-29 21:30,2025-03-29 21:30,"heavy rain, real",keep,Up to 1 mm per 10 min; 5 other stations record at least 1 mm within about 3 h.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing data,exclude,214 ten-minute records are absent; do not treat this period as observed.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate records,exclude,"144 rows are exact copies of earlier rows; drop only the extra copies, keep one of each."
