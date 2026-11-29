@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Ridgeline network health report</title>
+<style>
+@page{size:A4;margin:9mm 11mm}
+*{box-sizing:border-box}
+body{font:9pt/1.28 Georgia,"Times New Roman",serif;color:#1c1b18;max-width:186mm;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{body{padding:8mm 4mm}}
+h1{font-size:17pt;margin:0;line-height:1.15}
+h2{font-size:11.5pt;border-top:1.6pt solid #1c1b18;padding-top:4pt;margin:7pt 0 4pt}
+p{margin:0 0 5pt} .sub{color:#55524b;font-size:8.6pt;margin-top:2pt}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin-top:6pt}
+.answers div{border:1pt solid #1c1b18;padding:6pt 8pt}
+.answers .go{border:2.4pt solid #b3401f}
+.answers b.big{display:block;font-size:12pt;line-height:1.25;margin-bottom:2pt}
+table{width:100%;border-collapse:collapse;font:8.2pt/1.25 Arial,Helvetica,sans-serif}
+th,td{border:.5pt solid #8d897f;padding:2.6pt 3pt;text-align:center}
+tbody th{text-align:left;font-weight:400;width:41mm} thead th{font-size:7.8pt}
+.y{color:#55524b} .f{background:#e4eaf2;font-weight:700} .p{background:#f6e9c4;font-weight:700} .n{background:#b3401f;color:#fff;font-weight:700}
+.notes{font-size:8.3pt;margin:3pt 0 0;padding-left:13pt}
+ol,ul{margin:0 0 4pt;padding-left:15pt} li{margin-bottom:2pt}
+svg{width:100%;display:block} svg text{font:8px Arial,sans-serif;fill:#44413b} svg .b{font-weight:700;fill:#1c1b18}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:12pt}
+h3{font-size:9.8pt;margin:3pt 0}
+</style>
+<h1>Ridgeline weather network: what to use, and where to go</h1>
+<p class="sub">For the network coordinator · 8 stations · records from 1 March to 11 April 2025 (only part of spring) · dates and times are in UTC, the world standard time</p>
+<div class="answers">
+<div><b class="big">1. Most data can go in the summary, with exceptions.</b>Use the table below. Take particular care with Foothills (S04) temperature and rain, and Riverbend (S07) wind.</div>
+<div class="go"><b class="big">2. Send the technician to Riverbend Farm (S07).</b>Its wind readings fell sharply after a different make of wind meter was fitted, and were still low when the records end.</div>
+</div>
+<h2>Which data is good enough?</h2>
+<table><thead><tr><th>Station</th><th>Temperature</th><th>Humidity</th><th>Pressure</th><th>Wind speed</th><th>Wind direction</th><th>Rain</th><th>Sunlight</th></tr></thead><tbody><tr><th><b>S01</b> Saddle Ridge Hut</th><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td></tr><tr><th><b>S02</b> North Mesa School</th><td class="y">Use</td><td class="y">Use</td><td class="f">Adjust<sup>1</sup></td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td></tr><tr><th><b>S03</b> Valley Library</th><td class="p">Part · 92%</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td></tr><tr><th><b>S04</b> Foothills Community Garden</th><td class="n">Part · 84%<sup>2</sup></td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="n">No total<sup>3</sup></td><td class="y">Use</td></tr><tr><th><b>S05</b> Eastside Rec Centre</th><td class="y">Use</td><td class="p">Part · 92%</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td></tr><tr><th><b>S06</b> South Hills Fire Station</th><td class="f">Fix time<sup>4</sup></td><td class="f">Fix time<sup>4</sup></td><td class="f">Fix time<sup>4</sup></td><td class="f">Fix time<sup>4</sup></td><td class="f">Fix time<sup>4</sup></td><td class="f">Fix time<sup>4</sup></td><td class="f">Fix time<sup>4</sup></td></tr><tr><th><b>S07</b> Riverbend Farm</th><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td><td class="n">Only to 26 Mar</td><td class="y">Use</td><td class="y">Use</td><td class="y">Use</td></tr><tr><th><b>S08</b> Plains Grange Hall</th><td class="p">Part · 96%</td><td class="p">Part · 96%</td><td class="p">Part · 96%</td><td class="p">Part · 96%</td><td class="p">Part · 96%</td><td class="p">Part · 96%</td><td class="p">Part · 96%</td></tr></tbody></table>
+<p class="sub"><b>Use</b>: no problem found by our checks (not a guarantee). <b>Adjust / Fix time</b>: use only after the correction. <b>Part</b>: leave out the flagged readings; the figure is the share of the six weeks left. <b>Red</b>: read the limit before using. Exact times are in flags.csv.</p>
+<ol class="notes">
+<li><b>North Mesa pressure:</b> from 21 March at 17:20, subtract 6.7 hPa (the unit of air pressure). This is an estimate from nearby stations, not a calibration.</li>
+<li><b>Foothills temperature:</b> from about 19 March, leave out readings taken in strong sunshine. <b>Do not report its daily highs or averages for this period:</b> removing sunny hours would make them look too cold. The start date is uncertain.</li>
+<li><b>Foothills rain:</b> the gauge was blocked, then released the water at once (2 April). Do not publish a six-week rain total or daily rain for 29 March to 2 April. The blockage may have begun earlier.</li>
+<li><b>South Hills:</b> its clock ran 6 hours behind from 24 March. Add 6 hours to the affected rows (listed in flags.csv) before using any daily figures.</li>
+</ol>
+<p class="sub">Also: Valley Library temperature has a stuck period (18–21 March) and four impossible readings. Eastside humidity is unreliable from about 7 to 11 March. Plains Grange has a gap (16–18 March); keep only one copy of the repeated 5 April records. Rain gauges were not tested for snow, and sunlight sensors had only basic checks.</p>
+<h2>The visit: Riverbend Farm (S07), one hour</h2>
+<p><b>Daily wind at Riverbend, compared with the typical other station</b> (100% means the same).</p>
+<svg viewBox="0 0 700 96" role="img" aria-label="Riverbend daily wind as a share of the other stations: typically 106 percent before 26 March, 29 percent after"><line x1="34" x2="700" y1="78.0" y2="78.0" stroke="#222" stroke-width=".6"/><text x="29" y="81.0" text-anchor="end">0%</text><line x1="34" x2="700" y1="60.5" y2="60.5" stroke="#ccc" stroke-width=".6"/><text x="29" y="63.5" text-anchor="end">50%</text><line x1="34" x2="700" y1="43.0" y2="43.0" stroke="#ccc" stroke-width=".6"/><text x="29" y="46.0" text-anchor="end">100%</text><line x1="34" x2="700" y1="25.5" y2="25.5" stroke="#ccc" stroke-width=".6"/><text x="29" y="28.5" text-anchor="end">150%</text><rect x="35.0" y="41.9" width="13.9" height="36.1" fill="#6d6a63"/><text x="34.0" y="91">1 Mar</text><rect x="50.9" y="36.3" width="13.9" height="41.7" fill="#6d6a63"/><rect x="66.7" y="34.4" width="13.9" height="43.6" fill="#6d6a63"/><rect x="82.6" y="33.3" width="13.9" height="44.7" fill="#6d6a63"/><rect x="98.4" y="34.1" width="13.9" height="43.9" fill="#6d6a63"/><rect x="114.3" y="42.0" width="13.9" height="36.0" fill="#6d6a63"/><rect x="130.1" y="28.5" width="13.9" height="49.5" fill="#6d6a63"/><rect x="146.0" y="28.7" width="13.9" height="49.3" fill="#6d6a63"/><text x="145.0" y="91">8 Mar</text><rect x="161.9" y="55.5" width="13.9" height="22.5" fill="#6d6a63"/><rect x="177.7" y="57.0" width="13.9" height="21.0" fill="#6d6a63"/><rect x="193.6" y="47.9" width="13.9" height="30.1" fill="#6d6a63"/><rect x="209.4" y="38.8" width="13.9" height="39.2" fill="#6d6a63"/><rect x="225.3" y="46.1" width="13.9" height="31.9" fill="#6d6a63"/><rect x="241.1" y="29.0" width="13.9" height="49.0" fill="#6d6a63"/><rect x="257.0" y="18.4" width="13.9" height="59.6" fill="#6d6a63"/><text x="256.0" y="91">15 Mar</text><rect x="272.9" y="45.4" width="13.9" height="32.6" fill="#6d6a63"/><rect x="288.7" y="64.1" width="13.9" height="13.9" fill="#6d6a63"/><rect x="304.6" y="54.1" width="13.9" height="23.9" fill="#6d6a63"/><rect x="320.4" y="32.5" width="13.9" height="45.5" fill="#6d6a63"/><rect x="336.3" y="57.4" width="13.9" height="20.6" fill="#6d6a63"/><rect x="352.1" y="18.6" width="13.9" height="59.4" fill="#6d6a63"/><rect x="368.0" y="49.6" width="13.9" height="28.4" fill="#6d6a63"/><text x="367.0" y="91">22 Mar</text><rect x="383.9" y="37.5" width="13.9" height="40.5" fill="#6d6a63"/><rect x="399.7" y="44.5" width="13.9" height="33.5" fill="#6d6a63"/><rect x="415.6" y="40.8" width="13.9" height="37.2" fill="#6d6a63"/><rect x="431.4" y="43.0" width="13.9" height="35.0" fill="#b8b5ad"/><rect x="447.3" y="68.0" width="13.9" height="10.0" fill="#b3401f"/><rect x="463.1" y="71.3" width="13.9" height="6.7" fill="#b3401f"/><rect x="479.0" y="67.7" width="13.9" height="10.3" fill="#b3401f"/><rect x="494.9" y="68.0" width="13.9" height="10.0" fill="#b3401f"/><rect x="510.7" y="70.3" width="13.9" height="7.7" fill="#b3401f"/><rect x="526.6" y="69.6" width="13.9" height="8.4" fill="#b3401f"/><text x="525.6" y="91">1 Apr</text><rect x="542.4" y="68.7" width="13.9" height="9.3" fill="#b3401f"/><rect x="558.3" y="66.4" width="13.9" height="11.6" fill="#b3401f"/><rect x="574.1" y="65.2" width="13.9" height="12.8" fill="#b3401f"/><rect x="590.0" y="68.3" width="13.9" height="9.7" fill="#b3401f"/><rect x="605.9" y="65.7" width="13.9" height="12.3" fill="#b3401f"/><rect x="621.7" y="67.0" width="13.9" height="11.0" fill="#b3401f"/><rect x="637.6" y="70.0" width="13.9" height="8.0" fill="#b3401f"/><text x="636.6" y="91">8 Apr</text><rect x="653.4" y="67.0" width="13.9" height="11.0" fill="#b3401f"/><rect x="669.3" y="67.0" width="13.9" height="11.0" fill="#b3401f"/><rect x="685.1" y="69.3" width="13.9" height="8.7" fill="#b3401f"/><line x1="438.4" x2="438.4" y1="2" y2="78.0" stroke="#222" stroke-dasharray="3 2"/><text x="450.3" y="12" class="b">26 Mar: new wind meter fitted</text></svg>
+<p class="sub">Typical day: 106% before the change, 29% after. The timing points to the new wind meter or how it was set up, but the records cannot show which.</p>
+<div class="two"><div>
+<h3>Technician checklist, in this order</h3>
+<ol>
+<li><b>First:</b> find the make and model of the new meter. Check that the logger's setting for turning cup spins into wind speed matches it. This is a likely suspect, not yet proven.</li>
+<li>Check that the cups spin freely, the mount is firm and level, the cable is sound, and nothing new blocks the wind.</li>
+<li>Compare it side by side with a trusted wind meter, if one can be borrowed. Write down both readings and times.</li>
+<li>Repair or change the setting only when the cause is found. Note what changed and when. Compare again.</li>
+</ol>
+<p><b>Do not rescale the old readings yet.</b> A confirmed setting or comparison may later justify it.</p>
+</div><div>
+<h3>Why not Foothills (S04) first?</h3>
+<p>It is the close second: its temperature matters to the summary and appears to still read warm in sun. The cause is less certain. Paint noted on 15 March is only a possible explanation.</p>
+<h3>Can be started without this visit</h3>
+<ul>
+<li><b>Foothills:</b> ask for photos of the temperature shield, post and surroundings.</li>
+<li><b>South Hills:</b> ask a volunteer to check the clock is set to UTC and that it syncs with GPS.</li>
+<li><b>North Mesa:</b> plan a pressure calibration.</li>
+<li><b>Eastside:</b> confirm the site, then correct its listed position (about 20 km out). Have its humidity sensor checked at a later visit.</li>
+</ul></div></div>
+</html>

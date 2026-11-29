@@ -1,7 +1,7 @@
-Full name: <your full name>
-Email: <your email>
-Video: <unlisted video link>
-Run: python checker.py <pack_folder>
+Full name: Sumit Nitin Deshpande
+Email: sumitd9115@gmail.com
+Video: https://drive.google.com/file/d/1G7qGljl62XkQ2DT1UP5m8hFi6rTVIFLc/view?usp=sharing
+Run: python checker.py 
 
 # Weather network quality checker
 

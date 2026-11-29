@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Quality checker for a weather-station data pack.
-
-Usage:  python checker.py <pack_folder>      (writes flags.csv into the current folder)
-
-No station ids or dates are written into the rules. All thresholds are in LIMITS.
-The maintenance log is deliberately not read: every flag rests on the measurements.
-"""
 import functools
 import sys
 from pathlib import Path
