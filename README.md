@@ -1,7 +1,7 @@
-Full name: Sumit Nitin Deshpande
-Email: sumitd9115@gmail.com
-Video: https://drive.google.com/file/d/1G7qGljl62XkQ2DT1UP5m8hFi6rTVIFLc/view?usp=sharing
-Run: python checker.py 
+Full name: Sumit Nitin Deshpande <br>
+Email: sumitd9115@gmail.com <br>
+Video: https://drive.google.com/file/d/1G7qGljl62XkQ2DT1UP5m8hFi6rTVIFLc/view?usp=sharing <br>
+Run: python checker.py <br>
 
 # Weather network quality checker
 
